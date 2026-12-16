@@ -339,7 +339,7 @@ Behaviour is checked on a bench: a Pico 2 W with the TFT panel and touch, and a 
 
 ## How SIMUT is developed
 
-Most changes are written by an AI coding agent (Claude Code) in sessions the maintainer directs: from 1 September to 2 October 2026, 275 of the 371 commits on `main` carried a `Co-Authored-By: Claude` line. The instructions those sessions follow are [CLAUDE.md](CLAUDE.md) and [AGENTS.md](AGENTS.md) (in Portuguese). The rules are the same for every change, whoever typed it:
+Most changes are written by an AI coding agent (Claude Code) in sessions the maintainer directs: of the 2,261 commits on `main` (at `5c33ae4`), 1,327 carry a `Co-Authored-By: Claude` line, and 1,297 of the 1,958 non-merge commits do (measured 2026-12-16 with `git log main -i --grep='Co-authored-by: Claude'`). The instructions those sessions follow are [CLAUDE.md](CLAUDE.md) and [AGENTS.md](AGENTS.md) (in Portuguese). The rules are the same for every change, whoever typed it:
 - it reaches `main` only through a pull request, after nine required checks pass: the eleven host test suites, also under AddressSanitizer and UBSan, 60 s of fuzzing, static analysis, and six of the eleven firmware images built from a cold cache;
 - the tests come first: a fix carries a reproduction that fails before it and passes after, and a refactor shows that the behaviour did not change;
 - a claim about bytes, speed or a fix carries its measurement, and what was not checked on hardware says so;

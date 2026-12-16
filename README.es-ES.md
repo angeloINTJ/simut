@@ -341,7 +341,7 @@ El comportamiento se comprueba en un banco: una Pico 2 W con el panel TFT y el t
 
 ## Cómo se desarrolla SIMUT
 
-La mayor parte de los cambios la escribe un agente de IA (Claude Code) en sesiones que dirige el mantenedor: del 1 de septiembre al 2 de octubre de 2026, 275 de los 371 commits de `main` llevaban una línea `Co-Authored-By: Claude`. Las instrucciones que siguen esas sesiones son [CLAUDE.md](CLAUDE.md) y [AGENTS.md](AGENTS.md) (en portugués). Las reglas son las mismas para todo cambio, lo escriba quien lo escriba:
+La mayor parte de los cambios la escribe un agente de IA (Claude Code) en sesiones que dirige el mantenedor: de los 2.261 commits de `main` (en `5c33ae4`), 1.327 llevan una línea `Co-Authored-By: Claude`, y 1.297 de los 1.958 commits sin merge también (medido el 16/12/2026 con `git log main -i --grep='Co-authored-by: Claude'`). Las instrucciones que siguen esas sesiones son [CLAUDE.md](CLAUDE.md) y [AGENTS.md](AGENTS.md) (en portugués). Las reglas son las mismas para todo cambio, lo escriba quien lo escriba:
 - llega a `main` solo por pull request, después de nueve checks obligatorios: las once suites de test en el host, también bajo AddressSanitizer y UBSan, 60 s de fuzzing, análisis estático y seis de las once imágenes de firmware compiladas con la caché fría;
 - los tests van primero: una corrección trae una reproducción que falla antes y pasa después, y una refactorización muestra que el comportamiento no cambió;
 - una afirmación sobre bytes, velocidad o una corrección trae su medición, y lo que no se comprobó en el hardware lo dice;
